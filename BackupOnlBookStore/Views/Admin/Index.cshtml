@@ -1,0 +1,115 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var topBooks = ViewBag.TopBooks as IEnumerable<BackupOnlBookStore.Models.Books.Book>;
+}
+
+<div class="container my-5">
+    <h2><i class="fa fa-bar-chart"></i> Admin Dashboard</h2>
+    <hr />
+
+    <!-- Top summary cards -->
+    <div class="row text-white mb-4">
+        <div class="col-md-3">
+            <div class="p-4 bg-primary rounded shadow">
+                <h5>Books</h5>
+                <h3>@ViewBag.TotalBooks</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-success rounded shadow">
+                <h5>Orders</h5>
+                <h3>@ViewBag.TotalOrders</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-warning rounded shadow">
+                <h5>Customers</h5>
+                <h3>@ViewBag.TotalCustomers</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-danger rounded shadow">
+                <h5>Revenue</h5>
+                <h3>@ViewBag.TotalRevenue.ToString("C")</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Revenue Chart -->
+    <div class="card mb-5">
+        <div class="card-body">
+            <h4 class="card-title mb-3"><i class="fa fa-line-chart"></i> Monthly Revenue (This Year)</h4>
+            <canvas id="revenueChart" height="100"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Books -->
+    <div class="card mb-5">
+        <div class="card-body">
+            <h4 class="card-title mb-3"><i class="fa fa-book"></i> Top 5 Best-Selling Books</h4>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Total Sold</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in topBooks ?? new List<BackupOnlBookStore.Models.Books.Book>())
+                    {
+                        <tr>
+                            <td>@book?.Title</td>
+                            <td>@book?.Author</td>
+                            <td>@(book?.OrderItems != null ? book.OrderItems.Sum(o => o.Quantity) : 0)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Customer Statistics -->
+    <div class="card mb-5">
+        <div class="card-body">
+            <h4 class="card-title mb-3"><i class="fa fa-users"></i> Customer Statistics</h4>
+            <canvas id="customerChart" height="100"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Revenue chart
+    var ctx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [@Html.Raw(ViewBag.MonthlyRevenueLabels)],
+            datasets: [{
+                label: 'Revenue ($)',
+                data: [@Html.Raw(ViewBag.MonthlyRevenueData)],
+                borderColor: '#28a745',
+                backgroundColor: 'rgba(40, 167, 69, 0.2)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        }
+    });
+
+    // Customer statistics (pie)
+    var ctx2 = document.getElementById('customerChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Customers', 'Guests'],
+            datasets: [{
+                data: [@ViewBag.CustomerCount, @ViewBag.GuestCount],
+                backgroundColor: ['#007bff', '#ffc107']
+            }]
+        }
+    });
+</script>

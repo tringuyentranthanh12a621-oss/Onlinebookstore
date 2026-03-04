@@ -1,0 +1,150 @@
+﻿@*
+    Layout chính cho toàn bộ website Bookstore (Bostorek Template)
+    Dùng chung cho cả Admin và User, tự động hiển thị menu theo Role.
+*@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>@ViewBag.Title - Bostorek Bookstore</title>
+
+    <link rel="icon" href="~/Resources/images/favicon.png" type="image/gif" />
+    <link rel="stylesheet" href="~/Resources/css/bootstrap.css" />
+    <link href="~/Resources/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Resources/css/style.css" rel="stylesheet" />
+    <link href="~/Resources/css/responsive.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="hero_area">
+        <header class="header_section">
+            <div class="container-fluid">
+                <nav class="navbar navbar-expand-lg custom_nav-container">
+                    <a class="navbar-brand fw-bold text-white" href="@Url.Action("Index", "Home")">
+                        <span>Bostorek</span>
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-toggle="collapse"
+                            data-target="#navbarSupportedContent"
+                            aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class=""> </span>
+                    </button>
+
+                    <div class="collapse navbar-collapse justify-content-between gap-3" id="navbarSupportedContent">
+
+                        <!-- ===== MENU ===== -->
+                        <ul class="navbar-nav align-items-center">
+                            @if (User != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                            {
+                                <!-- DASHBOARD (có dropdown Reports) -->
+                                <li class="nav-item dropdown me-3 @(ViewBag.Title == "Dashboard" || ViewBag.Title == "Reports" ? "active-link" : "")">
+                                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="dashboardDropdown" role="button"
+                                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        🏠 <span class="ms-1">Dashboard</span>
+                                    </a>
+                                    <div class="dropdown-menu shadow-sm border-0 rounded-3" aria-labelledby="dashboardDropdown">
+                                        <a class="dropdown-item" href="@Url.Action("Index", "Admin")">📊 Admin Overview</a>
+                                        <a class="dropdown-item" href="@Url.Action("Reports", "Admin")">📈 Reports</a>
+                                    </div>
+                                </li>
+
+                                <!-- INVENTORY (có dropdown Books) -->
+                                <li class="nav-item dropdown me-3 @(ViewBag.Title == "Inventory" || ViewBag.Title == "Books" ? "active-link" : "")">
+                                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="inventoryDropdown" role="button"
+                                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        📦 <span class="ms-1">Inventory</span>
+                                    </a>
+                                    <div class="dropdown-menu shadow-sm border-0 rounded-3" aria-labelledby="inventoryDropdown">
+                                        <a class="dropdown-item" href="@Url.Action("Inventory", "Admin")">📁 Inventory Summary</a>
+                                        <a class="dropdown-item" href="@Url.Action("Index", "Books")">📚 Manage Books</a>
+                                    </div>
+                                </li>
+
+                                <!-- ORDERS -->
+                                <li class="nav-item me-3 @(ViewBag.Title == "Orders" ? "active-link" : "")">
+                                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Orders")">
+                                        🧾 <span class="ms-1">Orders</span>
+                                    </a>
+                                </li>
+
+                                <!-- CUSTOMERS -->
+                                <li class="nav-item me-3 @(ViewBag.Title == "Customers" ? "active-link" : "")">
+                                    <a class="nav-link d-flex align-items-center" href="@Url.Action("Index", "Customers")">
+                                        👥 <span class="ms-1">Customers</span>
+                                    </a>
+                                </li>
+
+                                <!-- CONTENT MANAGEMENT -->
+                                <li class="nav-item dropdown me-3 @(ViewBag.Title == "Banners" || ViewBag.Title == "Categories" ? "active-link" : "")">
+                                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="contentDropdown" role="button"
+                                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        🧩 <span class="ms-1">Content</span>
+                                    </a>
+                                    <div class="dropdown-menu shadow-sm border-0 rounded-3" aria-labelledby="contentDropdown">
+                                        <a class="dropdown-item" href="@Url.Action("Index", "Banners")">🖼️ Homepage Banners</a>
+                                        <a class="dropdown-item" href="@Url.Action("Index", "Categories")">📂 Categories</a>
+                                    </div>
+                                </li>
+                            }
+                            else
+                            {
+                                <!-- MENU CHO USER -->
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")">🏠 Home</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("About", "Home")">ℹ️ About</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("Categories", "Home")">📂 Categories</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("Blog", "Home")">📰 Blog</a></li>
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("Contact", "Home")">📞 Contact</a></li>
+                            }
+                        </ul>
+
+                        <!-- ===== SEARCH ===== -->
+                        <form class="search_form d-flex mx-auto" action="@Url.Action("Search", "Books")" method="get">
+                            <input type="text" class="form-control" name="query" placeholder="Search books..." />
+                            <button type="submit"><i class="fa fa-search"></i></button>
+                        </form>
+
+                        <!-- ===== USER / LOGOUT ===== -->
+                        <div class="ml-lg-3 d-flex align-items-center user-box">
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <span class="text-white mr-2">👋 @User.Identity.Name</span>
+                                using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", style = "display:inline;" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+                                }
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Login", "Account")" class="btn btn-outline-light btn-sm mr-2">Login</a>
+                                <a href="@Url.Action("Register", "Account")" class="btn btn-light btn-sm text-dark">Register</a>
+                            }
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        @RenderBody()
+    </div>
+
+    <footer class="footer_section">
+        <div class="container">
+            <p>
+                &copy; <span id="displayYear"></span> All Rights Reserved By
+                <a href="https://html.design/">Free Html Templates</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="~/Resources/js/jquery-3.4.1.min.js"></script>
+    <script src="~/Resources/js/bootstrap.js"></script>
+    <script src="~/Resources/js/custom.js"></script>
+
+    
+
+</body>
+</html>

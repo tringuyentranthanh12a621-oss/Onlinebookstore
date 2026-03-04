@@ -1,0 +1,55 @@
+﻿@model IEnumerable<BackupOnlBookStore.Models.ApplicationUser>
+@{
+    ViewBag.Title = "Customer Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">👥 Customer Management</h2>
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-primary">
+            <tr>
+                <th>Email</th>
+                <th>Username</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th style="width:150px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@user.UserName</td>
+                    <td>@user.PhoneNumber</td>
+                    <td>
+                        @if (user.LockoutEnabled)
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Details", "Customers", new { id = user.Id })" class="btn btn-outline-primary btn-sm">
+                            View
+                        </a>
+
+                        @using (Html.BeginForm("ToggleStatus", "Customers", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("id", user.Id)
+                            <button type="submit" class="btn btn-outline-warning btn-sm">
+                                @(user.LockoutEnabled ? "Activate" : "Deactivate")
+                            </button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

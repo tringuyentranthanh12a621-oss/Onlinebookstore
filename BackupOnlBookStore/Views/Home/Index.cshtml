@@ -1,0 +1,286 @@
+﻿@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- slider section -->
+@{
+    var banners = ViewBag.Banners as IEnumerable<BackupOnlBookStore.Models.Banner>;
+}
+
+<!-- Slider Section (Dynamic Banners) -->
+<section class="slider_section">
+    <div id="customCarousel1" class="carousel slide" data-ride="carousel" data-interval="4000">
+        <div class="carousel-inner">
+            @if (banners != null && banners.Any())
+            {
+                int index = 0;
+                foreach (var banner in banners)
+                {
+                    string activeClass = index == 0 ? "active" : "";
+                    <div class="carousel-item @activeClass">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="detail-box">
+                                        <h5>@banner.Title</h5>
+                                        <h1>@banner.Subtitle</h1>
+                                        <p>Discover the latest and most popular books from every genre — updated daily.</p>
+                                        @if (!string.IsNullOrEmpty(banner.LinkUrl))
+                                        {
+                                            <a href="@banner.LinkUrl" class="btn btn-primary mt-2">Shop Now</a>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="img-box">
+                                        <img src="@Url.Content(banner.ImageUrl)" alt="@banner.Title" class="img-fluid rounded-3" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    index++;
+                }
+            }
+            else
+            {
+                <div class="carousel-item active">
+                    <div class="container text-center py-5">
+                        <h3>No active banners found.</h3>
+                        <p>Please add banners from the admin panel.</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="carousel_btn_box">
+            <a class="carousel-control-prev" href="#customCarousel1" role="button" data-slide="prev">
+                <i class="fa fa-angle-left" aria-hidden="true"></i>
+            </a>
+            <a class="carousel-control-next" href="#customCarousel1" role="button" data-slide="next">
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- end slider section -->
+<!-- Category Section -->
+@{
+    var books = ViewBag.Books as IEnumerable<BackupOnlBookStore.Models.Books.Book>;
+}
+
+<!-- Featured Books Section -->
+<section class="catagory_section layout_padding">
+    <div class="container">
+        <div class="heading_container heading_center">
+            <h2>Featured Books</h2>
+            <p>Explore some of our newest and most popular titles available now.</p>
+        </div>
+
+        <div class="row">
+            @if (books != null && books.Any())
+            {
+                foreach (var book in books)
+                {
+                    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+                        <div class="box shadow-sm rounded-4 p-3 h-100 d-flex flex-column align-items-center">
+                            <div class="img-box mb-3" style="height: 250px; display: flex; align-items: center; justify-content: center;">
+                                <img src="@Url.Content(book.CoverImageUrl ?? "~/Resources/images/book-default.png")"
+                                     alt="@book.Title"
+                                     style="max-width: 100%; max-height: 240px; object-fit: contain; border-radius: 8px;" />
+                            </div>
+
+                            <div class="detail-box text-center mt-auto">
+                                <h5 class="fw-bold text-truncate" style="max-width: 200px;">@book.Title</h5>
+                                <p class="text-muted mb-1">@book.Author</p>
+                                <p class="text-primary fw-semibold">$@book.Price.ToString("N2")</p>
+                                <a href="@Url.Action("Details", "Books", new { id = book.Id })"
+                                   class="btn btn-outline-primary btn-sm mt-2 px-3">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center text-muted">
+                    No books found in the database.
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+
+
+<!-- about section -->
+<section class="about_section layout_padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="img-box">
+                    <img src="~/Resources/images/about-img.png" alt="">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-box">
+                    <div class="heading_container">
+                        <h2>About Our Bookstore</h2>
+                    </div>
+                    <p>At cumque tenetur iste molestiae, vel eum reiciendis assumenda! Numquam, repudiandae. Consequuntur obcaecati recusandae aliquam, amet doloribus eius dolores officiis cumque?</p>
+                    <a href="#">Read More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- client section -->
+<section class="client_section layout_padding">
+    <div class="container">
+        <div class="heading_container heading_center">
+            <h2>What Says Customers</h2>
+            <hr />
+        </div>
+        <div class="row">
+            <div class="col-md-6 mx-auto">
+                <div class="client_container">
+                    <div class="detail-box">
+                        <p>Editors now use Lorem Ipsum as their default model text. Various versions have evolved over the years.</p>
+                        <span><i class="fa fa-quote-left" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="client_id">
+                        <div class="img-box"><img src="~/Resources/images/c1.jpg" alt=""></div>
+                        <div class="client_name">
+                            <h5>Jone Mark</h5>
+                            <h6>Student</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mx-auto">
+                <div class="client_container">
+                    <div class="detail-box">
+                        <p>Editors now use Lorem Ipsum as their default model text. Various versions have evolved over the years.</p>
+                        <span><i class="fa fa-quote-left" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="client_id">
+                        <div class="img-box"><img src="~/Resources/images/c2.jpg" alt=""></div>
+                        <div class="client_name">
+                            <h5>Anna Crowe</h5>
+                            <h6>Student</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- blog section -->
+<section class="blog_section layout_padding">
+    <div class="container">
+        <div class="heading_container heading_center">
+            <h2>From Our Blog</h2>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="box">
+                    <div class="img-box">
+                        <img src="~/Resources/images/b1.jpg" alt="">
+                        <h4 class="blog_date"><span>19 January 2021</span></h4>
+                    </div>
+                    <div class="detail-box">
+                        <h5>Eius, dolor? Vel velit sed doloremque</h5>
+                        <p>Inci dunt magni explicabo ullam ipsa quo consequuntur eveniet illo? Aspernatur nam dolorem a neque?</p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="box">
+                    <div class="img-box">
+                        <img src="~/Resources/images/b2.jpg" alt="">
+                        <h4 class="blog_date"><span>19 January 2021</span></h4>
+                    </div>
+                    <div class="detail-box">
+                        <h5>Minus aliquid alias porro iure fuga</h5>
+                        <p>Officiis veritatis id illo eligendi repellat facilis animi adipisci praesentium. Tempore ab provident porro illo.</p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- contact section -->
+<section class="contact_section layout_padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 ">
+                <div class="heading_container">
+                    <h2>Contact Us</h2>
+                </div>
+                <form action="#">
+                    <div><input type="text" placeholder="Name" /></div>
+                    <div><input type="email" placeholder="Email" /></div>
+                    <div><input type="text" placeholder="Phone Number" /></div>
+                    <div><input type="text" class="message-box" placeholder="Message" /></div>
+                    <div class="btn-box"><button>SEND</button></div>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <div class="img-box">
+                    <img src="~/Resources/images/contact-img.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- info section -->
+<section class="info_section layout_padding2">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-lg-3 info-col">
+                <div class="info_detail">
+                    <h4>About Us</h4>
+                    <p>Vitae aut explicabo fugit facere alias distinctio, commodi mollitia minus dignissimos atque asperiores incidunt vel voluptate iste.</p>
+                    <div class="info_social">
+                        <a href="#"><i class="fa fa-facebook"></i></a>
+                        <a href="#"><i class="fa fa-twitter"></i></a>
+                        <a href="#"><i class="fa fa-linkedin"></i></a>
+                        <a href="#"><i class="fa fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 info-col">
+                <div class="info_contact">
+                    <h4>Address</h4>
+                    <div class="contact_link_box">
+                        <a href="#"><i class="fa fa-map-marker"></i> Location</a>
+                        <a href="#"><i class="fa fa-phone"></i> Call +01 1234567890</a>
+                        <a href="#"><i class="fa fa-envelope"></i> demo@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 info-col">
+                <div class="info_contact">
+                    <h4>Newsletter</h4>
+                    <form action="#">
+                        <input type="text" placeholder="Enter email" />
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 info-col">
+                <div class="map_container">
+                    <div class="map"><div id="googleMap"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

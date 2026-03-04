@@ -1,0 +1,93 @@
+﻿@model IEnumerable<BackupOnlBookStore.Models.Books.Book>
+@{
+    ViewBag.Title = "Inventory Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2><i class="fa fa-book"></i> Inventory Management</h2>
+    <hr />
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <a href="@Url.Action("CreateBook")" class="btn btn-success">
+                <i class="fa fa-plus"></i> Add New Book
+            </a>
+            <a href="@Url.Action("ImportBooks")" class="btn btn-primary">
+                <i class="fa fa-upload"></i> Import CSV
+            </a>
+        </div>
+        <div class="col-md-4">
+            <canvas id="stockChart" height="100"></canvas>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <table class="table table-bordered table-striped table-hover shadow-sm bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Cover</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th style="width:160px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(b.CoverImageUrl))
+                        {
+                            <img src="@Url.Content(b.CoverImageUrl)" width="50" height="70" class="rounded" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No image</span>
+                        }
+                    </td>
+                    <td>@b.Title</td>
+                    <td>@b.Author</td>
+                    <td>@b.Genre</td>
+                    <td>@b.Price.ToString("C")</td>
+                    <td class="@(b.Stock < 5 ? "text-danger fw-bold" : "text-success fw-bold")">@b.Stock</td>
+                    <td>
+                        <a href="@Url.Action("EditBook", new { id = b.Id })" class="btn btn-sm btn-warning">
+                            <i class="fa fa-edit"></i> Edit
+                        </a>
+                        <a href="@Url.Action("DeleteBook", new { id = b.Id })" class="btn btn-sm btn-danger">
+                            <i class="fa fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('stockChart');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [@Html.Raw(ViewBag.StockLabels)],
+            datasets: [{
+                label: 'Total Stock by Category',
+                data: [@Html.Raw(ViewBag.StockData)],
+                backgroundColor: '#007bff'
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>

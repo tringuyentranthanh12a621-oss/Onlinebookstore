@@ -1,0 +1,37 @@
+﻿@model BackupOnlBookStore.Models.Banner
+@{
+    ViewBag.Title = "Add/Edit Banner";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="card shadow-sm rounded-4 p-4">
+        <h3>@ViewBag.Title</h3>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Title)
+                @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Subtitle)
+                @Html.TextBoxFor(m => m.Subtitle, new { @class = "form-control" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.ImageUrl)
+                @Html.TextBoxFor(m => m.ImageUrl, new { @class = "form-control" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.LinkUrl)
+                @Html.TextBoxFor(m => m.LinkUrl, new { @class = "form-control" })
+            </div>
+            <div class="form-check mb-3">
+                @Html.CheckBoxFor(m => m.IsActive, new { @class = "form-check-input" })
+                @Html.LabelFor(m => m.IsActive, new { @class = "form-check-label" })
+            </div>
+            <button type="submit" class="btn btn-success">Save</button>
+            @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        }
+    </div>
+</div>

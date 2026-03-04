@@ -1,0 +1,51 @@
+﻿@model BackupOnlBookStore.Models.Orders.Order
+@{
+    ViewBag.Title = "Order Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="card shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4>Order #@Model.Id - @Model.Status</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Recipient:</strong> @Model.RecipientName</p>
+            <p><strong>Address:</strong> @Model.Address</p>
+            <p><strong>Phone:</strong> @Model.Phone</p>
+            <p><strong>Total:</strong> @Model.Total.ToString("N2")</p>
+
+            <form method="post" action="@Url.Action("UpdateStatus", "Orders")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="d-flex align-items-center">
+                    <select name="newStatus" class="form-select w-auto me-2">
+                        @foreach (var status in Enum.GetValues(typeof(BackupOnlBookStore.Models.Orders.OrderStatus)))
+                        {
+                            <option value="@status" @(status.Equals(Model.Status) ? "selected" : "")>@status</option>
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-success btn-sm">Update Status</button>
+                </div>
+            </form>
+
+            <hr />
+            <h5>Items:</h5>
+            <ul>
+                @foreach (var item in Model.Items)
+                {
+                    <li>@item.Book.Title × @item.Quantity — @item.UnitPrice.ToString("N2")</li>
+                }
+            </ul>
+
+            <form method="post" action="@Url.Action("Refund", "Orders")" class="mt-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-danger btn-sm"
+                        onclick="return confirm('Confirm refund for this order?')">
+                    Refund Order
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+﻿@{
+    ViewBag.Title = "Import Books";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2><i class="fa fa-upload"></i> Import Books from CSV</h2>
+    <hr />
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Select CSV File:</label>
+            <input type="file" name="file" accept=".csv" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">
+            <i class="fa fa-cloud-upload"></i> Upload & Import
+        </button>
+        <a href="@Url.Action("Inventory")" class="btn btn-secondary mt-3">Back</a>
+    </form>
+</div>

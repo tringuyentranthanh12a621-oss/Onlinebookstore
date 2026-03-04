@@ -1,0 +1,50 @@
+﻿@model IEnumerable<BackupOnlBookStore.Models.Banner>
+@{
+    ViewBag.Title = "Manage Banners";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="mb-4">🎨 Homepage Banners</h2>
+    <p>
+        @Html.ActionLink("➕ Add New Banner", "Create", null, new { @class = "btn btn-primary mb-3" })
+    </p>
+
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Subtitle</th>
+                <th>Active</th>
+                <th>Link</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var banner in Model)
+            {
+                <tr>
+                    <td><img src="@banner.ImageUrl" style="width:100px;height:auto;border-radius:6px;" /></td>
+                    <td>@banner.Title</td>
+                    <td>@banner.Subtitle</td>
+                    <td>
+                        @if (banner.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                    </td>
+                    <td><a href="@banner.LinkUrl" target="_blank">Preview</a></td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = banner.Id }, new { @class = "btn btn-sm btn-warning" }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = banner.Id }, new { @class = "btn btn-sm btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

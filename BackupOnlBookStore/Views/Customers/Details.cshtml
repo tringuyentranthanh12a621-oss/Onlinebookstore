@@ -1,0 +1,107 @@
+﻿@model BackupOnlBookStore.Models.ApplicationUser
+@using BackupOnlBookStore.Models.Orders
+@{
+    ViewBag.Title = "Customer Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var orders = ViewBag.Orders as IEnumerable<Order>;
+}
+
+<div class="container my-5">
+    <!-- Customer Info -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">
+                <i class="bi bi-person-circle me-2"></i> Customer Information
+            </h4>
+            <a href="@Url.Action("Index", "Customers")" class="btn btn-light btn-sm">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6"><strong>Email:</strong> @Model.Email</div>
+                <div class="col-md-6"><strong>Username:</strong> @Model.UserName</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6"><strong>Phone:</strong> @(Model.PhoneNumber ?? "—")</div>
+                <div class="col-md-6">
+                    <strong>Status:</strong>
+                    @if (Model.LockoutEnabled)
+                    {
+                        <span class="badge bg-danger">Inactive ❌</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Active ✅</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order History -->
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-receipt-cutoff me-2"></i> Order History
+            </h5>
+        </div>
+
+        <div class="card-body">
+            @if (orders != null && orders.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Date</th>
+                                <th>Total ($)</th>
+                                <th>Status</th>
+                                <th>Items</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in orders)
+                            {
+                                string badge = "bg-warning";
+                                if (order.Status == OrderStatus.Delivered)
+                                {
+                                    badge = "bg-success";
+                                }
+                                else if (order.Status == OrderStatus.Cancelled)
+                                {
+                                    badge = "bg-danger";
+                                }
+                                else if (order.Status == OrderStatus.Processing)
+                                {
+                                    badge = "bg-info";
+                                }
+
+                                <tr>
+                                    <td>@order.Id</td>
+                                    <td>@order.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                    <td class="text-success fw-bold">@order.Total.ToString("N2")</td>
+                                    <td><span class="badge @badge">@order.Status</span></td>
+                                    <td>
+                                        <ul class="list-unstyled mb-0">
+                                            @foreach (var item in order.Items)
+                                            {
+                                                <li>📘 @item.Book.Title × <strong>@item.Quantity</strong></li>
+                                            }
+                                        </ul>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted fst-italic mb-0">No orders found for this customer.</p>
+            }
+        </div>
+    </div>
+</div>
